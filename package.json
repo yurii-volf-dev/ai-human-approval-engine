@@ -1,0 +1,33 @@
+{
+  "name": "ai-human-approval-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency human-in-the-loop approval engine for autonomous AI actions featuring deterministic risk policy classification, prompt-injection guard, SHA-256 payload binding, tamper-evident hash-chained audit ledger, global kill switch, and dark-navy operator workbench.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yurii Volf <yurii.volf.dev@gmail.com>",
+  "homepage": "https://yuriivolf.dev",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/src/index.js",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "ai-safety",
+    "human-in-the-loop",
+    "approval-engine",
+    "prompt-injection-guard",
+    "audit-log",
+    "typescript",
+    "nodejs"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3"
+  }
+}

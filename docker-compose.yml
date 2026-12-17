@@ -1,0 +1,23 @@
+services:
+  approval-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:3334:3334"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3334"
+      AGENT_TOKEN: demo-agent-token-change-me
+      OPERATOR_SECRET: demo-operator-secret-change-me
+      SPENDING_THRESHOLD_USD: "250"
+      APPROVAL_TTL_MS: "300000"
+      AUTO_APPROVE_LOW_RISK: "true"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    restart: unless-stopped
